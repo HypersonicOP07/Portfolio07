@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>YATHARTHA SINGH — Developer · AI Builder · Designer</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: rgba(17, 17, 23, 0.78);
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #FF4D1C;
+      --accent-glow: rgba(255, 77, 28, 0.35);
+      --cyan: #38BDF8;
+      --green: #22C55E;
+      --pink: #F472B6;
+      --amber: #FACC15;
+      --violet: #A855F7;
+      --text: #FFFFFF;
+      --muted: #A1A1AA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .display-font {
+      font-family: Impact, "Arial Narrow", "Segoe UI Black", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.92;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .accent { color: var(--accent); }
+
+    /* 1. Deliberate Opening Shutter Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #070709;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+    #preloader.done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .crosshair {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.25);
+      font-family: monospace;
+      font-size: 18px;
+    }
+
+    /* 2. Top Floating Pill Nav */
+    .top-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 7px 18px 7px 9px;
+      border-radius: 999px;
+      background: rgba(14, 14, 19, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      max-width: calc(100vw - 20px);
+    }
+    .nav-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 900;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .top-nav a:hover, .top-nav a.active { color: #fff; }
+
+    /* 3. Bottom Glassmorphic Agent Status Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(14, 14, 19, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+      max-width: calc(100vw - 20px);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.25s;
+    }
+    .pill-btn:active { transform: scale(0.95); }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    section {
+      position: relative;
+      padding: 92px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* 4. Agent-Controlled Enlarging Frame System */
+    [data-agent-frame] {
+      position: relative;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+      will-change: transform, opacity;
+    }
+    [data-agent-frame].pre-enlarge {
+      transform: scale(0.84);
+      opacity: 0.32;
+    }
+    [data-agent-frame].enlarged {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .frame-outline {
+      position: absolute;
+      inset: -5px;
+      border: 1.2px solid rgba(56, 189, 248, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      z-index: 20;
+    }
+    [data-agent-frame].active-inspect .frame-outline,
+    [data-agent-frame]:hover .frame-outline {
+      opacity: 1;
+      border-color: var(--cyan);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+    }
+    [data-agent-frame].reply-pull .frame-outline {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 0 28px rgba(255, 77, 28, 0.28);
+    }
+    .laser-h, .laser-v {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .laser-h {
+      left: -32px;
+      right: -32px;
+      top: 50%;
+      border-top: 1px dashed rgba(255, 77, 28, 0.55);
+    }
+    .laser-v {
+      top: -32px;
+      bottom: -32px;
+      left: 50%;
+      border-left: 1px dashed rgba(56, 189, 248, 0.55);
+    }
+    [data-agent-frame].reply-pull .laser-h,
+    [data-agent-frame].reply-pull .laser-v {
+      opacity: 1;
+    }
+    .agents-off .frame-outline,
+    .agents-off #agent-layer {
+      display: none !important;
+    }
+    .handle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border: 1.5px solid var(--cyan);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    [data-agent-frame].reply-pull .handle {
+      border-color: var(--accent);
+      transform: scale(1.35);
+    }
+    .h-tl { top: -4px; left: -4px; }
+    .h-tr { top: -4px; right: -4px; }
+    .h-bl { bottom: -4px; left: -4px; }
+    .h-br { bottom: -4px; right: -4px; }
+    .dim-tag {
+      position: absolute;
+      top: -21px;
+      left: 0;
+      background: var(--cyan);
+      color: #050507;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: monospace;
+      white-space: nowrap;
+    }
+    [data-agent-frame].reply-pull .dim-tag {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* 5. HERO SECTION: Translucent Foreground + 12-Layer 3D Extruded PORTFOLIO */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 104px;
+      overflow: hidden;
+    }
+    .hero-3d-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-3d-stack {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portfolio-3d-layer {
+      position: absolute;
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(4.6rem, 17.5vw, 16.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 0.85;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-glass-box {
+      background: rgba(8, 8, 12, 0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .hero-title {
+      font-size: clamp(3.1rem, 6vw, 5.4rem);
+      margin: 6px 0 10px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 13px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--accent-glow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(255, 77, 28, 0.55); }
+
+    /* Translucent Portrait Card tuned for black-background monochrome portrait */
+    .portrait-card {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: 440px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: rgba(7, 7, 9, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      filter: grayscale(100%) contrast(122%);
+      mix-blend-mode: lighten;
+      transition: transform 0.6s ease;
+    }
+    .portrait-card:hover img { transform: scale(1.04); }
+    .portrait-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.85) 0%, transparent 32%);
+      pointer-events: none;
+    }
+    .swap-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 5;
+    }
+
+    /* Translucent Right Metrics */
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: right;
+      background: rgba(8, 8, 12, 0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stat-item {
+      border-right: 2px solid var(--accent);
+      padding-right: 14px;
+    }
+    .stat-num {
+      font-size: clamp(2.3rem, 3.8vw, 3.3rem);
+      color: var(--accent);
+    }
+
+    /* Bento & Cards */
+    .bento-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s, transform 0.35s;
+    }
+    .card:hover { border-color: rgba(255, 77, 28, 0.6); transform: translateY(-4px); }
+    .card ul { list-style: none; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+    .card li { font-size: 13px; color: #D4D4D8; padding-left: 14px; position: relative; }
+    .card li::before { content: "▪"; color: var(--accent); position: absolute; left: 0; }
+
+    /* Wireframe vs Live Switcher */
+    .browser-box {
+      background: #101016;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      background: #16161e;
+      border-bottom: 1px solid var(--border);
+    }
+    .wireframe-mode .live-only { display: none; }
+    .wireframe-mode .wf-only { display: block; }
+    .wf-only { display: none; }
+
+    /* Infinite Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #0b0b0f;
+    }
+    .marquee-inner {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 28s linear infinite;
+      font-size: clamp(1.35rem, 2.7vw, 2.1rem);
+      font-weight: 900;
+      gap: 28px;
+    }
+    .marquee-wrap:hover .marquee-inner { animation-play-state: paused; }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+    .orange-card {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .field {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .field:focus { border-color: var(--accent); }
+
+    /* 6. Autonomous Multiplayer Agent Cursors */
+    #agent-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      overflow: hidden;
+    }
+    .agent-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+    }
+    .agent-cursor.reply-sprint {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .agent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #070709;
+      margin-left: 10px;
+      margin-top: -4px;
+      white-space: nowrap;
+    }
+    .agent-status {
+      font-weight: 700;
+      opacity: 0.85;
+      font-size: 9px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .split-2, .contact-grid { grid-template-columns: 1fr; text-align: left; }
+      .stat-stack { flex-direction: row; justify-content: space-between; text-align: left; }
+      .stat-item { border-right: none; border-left: 2px solid var(--accent); padding-left: 10px; padding-right: 0; }
+      .bento-2, .bento-3 { grid-template-columns: 1fr; }
+      .portrait-card { max-width: 310px; height: 380px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <span class="crosshair" style="top:24px;left:24px">+</span>
+    <span class="crosshair" style="top:24px;right:24px">+</span>
+    <span class="crosshair" style="bottom:24px;left:24px">+</span>
+    <span class="crosshair" style="bottom:24px;right:24px">+</span>
+    <div class="display-font" style="font-size:78px">YS<span class="accent">.</span></div>
+    <div class="mono" style="font-size:10px;color:var(--muted);margin-top:10px">ASSEMBLING MULTIPLAYER CANVAS</div>
+  </div>
+
+  <!-- Top Pill Navbar -->
+  <nav class="top-nav">
+    <div class="nav-badge">YS</div>
+    <a href="#home" class="active">Home</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Multiplayer Agents Overlay -->
+  <div id="agent-layer"></div>
+
+  <!-- Bottom Floating Glassmorphic Toolbar -->
+  <div class="bottom-bar">
+    <span class="pulse-dot"></span>
+    <span class="mono" style="font-size:10px;font-weight:800">48 AGENTS LIVE</span>
+    <button id="toggle-agents" class="pill-btn" style="background:var(--accent);color:#fff">AGENTS: ACTIVE</button>
+    <span class="mono" style="font-size:9px;color:var(--muted)">AUTO-REPLY SYNC</span>
+  </div>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home">
+    <!-- 12-Layer 3D Extruded PORTFOLIO Watermark -->
+    <div class="hero-3d-stage">
+      <div id="portfolio-3d" class="hero-3d-stack"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Translucent Left Column -->
+        <div data-agent-frame data-label="Hero_Bio" class="hero-glass-box pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Hero_Bio</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div style="font-size:15px;font-weight:600;color:#F4F4F5">Hello, I'm</div>
+          <h1 class="display-font hero-title">YATHARTHA<br>SINGH</h1>
+          <div class="mono accent" style="font-size:12px;font-weight:800;margin-bottom:12px">DEVELOPER · AI BUILDER · DESIGNER</div>
+          <p style="color:#D4D4D8;font-size:14px;max-width:440px;margin-bottom:20px">
+            Building interactive web experiences, Python data systems, and high-craft visual interfaces from India with eyes set on Tokyo.
+          </p>
+          <a href="#work" class="btn-primary">VIEW WORK →</a>
+          <div class="mono" style="font-size:10px;color:#D4D4D8;margin-top:18px">
+            BASED IN AGRA, INDIA · ASPIRING MEXT '28 ENGINEERING SCHOLAR
+          </div>
+        </div>
+
+        <!-- Translucent Center Portrait Frame -->
+        <div data-agent-frame data-label="Portrait_Frame" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Portrait_Frame · 350×440</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div id="portrait-dropzone" class="portrait-card" title="Tap or drop photo to swap">
+            <span class="mono swap-pill">SWAP PHOTO ↗</span>
+            <img id="hero-img" src="./9d45e617-775e-41f0-bd0e-67431e9a4e62.jpg" alt="Yathartha Singh" />
+            <div class="portrait-fade"></div>
+            <input id="photo-input" type="file" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <!-- Translucent Right Metrics -->
+        <div data-agent-frame data-label="Metrics_Stack" class="stat-stack pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Metrics_Stack</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="stat-item">
+            <div class="display-font stat-num">15+</div>
+            <div class="mono" style="font-size:10px;color:#E4E4E7">PROJECTS BUILT</div>
+          </div>
+          <div class="stat-item">
+            <div class="display-font stat-num">03</div>
+            <div class="mono" style="font-size:10px;color:#E4E4E7">YEARS BUILDING</div>
+          </div>
+          <div class="stat-item">
+            <div class="display-font stat-num">'28</div>
+            <div class="mono" style="font-size:10px;color:#E4E4E7">MEXT ENGINEERING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SELECTED WORK -->
+  <section id="work">
+    <div class="container">
+      <div class="split-2" style="align-items:end">
+        <div data-agent-frame data-label="Work_Header" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Work_Header</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="mono accent" style="font-size:11px;font-weight:800">SELECTED WORK</div>
+          <h2 class="display-font" style="font-size:clamp(2.8rem,5vw,4.5rem);margin-top:6px">
+            WORK THAT<br><span class="accent">SHIPS.</span>
+          </h2>
+        </div>
+        <div>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:16px">
+            Full-stack web apps, Python analytics pipelines, multiplayer server infrastructure, and motion-driven visual design.
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div style="background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:10px">
+              <div class="display-font accent" style="font-size:26px">04</div>
+              <div class="mono" style="font-size:9px;color:var(--muted)">FEATURED</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:10px">
+              <div class="display-font accent" style="font-size:26px">04</div>
+              <div class="mono" style="font-size:9px;color:var(--muted)">PRODUCTION</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:10px">
+              <div class="display-font accent" style="font-size:26px">15+</div>
+              <div class="mono" style="font-size:9px;color:var(--muted)">TOTAL BUILDS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-2">
+        <div class="card pre-enlarge" data-agent-frame data-label="Card_01">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Card_01</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span class="display-font accent" style="font-size:32px">01</span>
+              <span class="mono" style="font-size:10px;color:var(--muted)">DATA & ANALYTICS · PYTHON</span>
+            </div>
+            <h3 class="display-font" style="font-size:24px;margin-bottom:8px">WEATHER & CLIMATE VISUALIZER</h3>
+            <p style="font-size:13px;color:var(--muted)">Interactive meteorological analytics dashboard tracking multi-city temperature curves and rainfall distributions.</p>
+            <ul>
+              <li>Engineered weekly temperature & precipitation pipelines using Pandas</li>
+              <li>Rendered multi-city comparative histograms and trend plots via Matplotlib</li>
+              <li>Structured clean CLI and CSV ingestion modules for rapid regional comparisons</li>
+            </ul>
+          </div>
+          <div class="mono" style="font-size:10px;color:var(--accent);padding-top:12px;border-top:1px solid var(--border)">
+            PYTHON · PANDAS · MATPLOTLIB · DATA VIZ
+          </div>
+        </div>
+
+        <div class="card pre-enlarge" data-agent-frame data-label="Card_02">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Card_02</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span class="display-font accent" style="font-size:32px">02</span>
+              <span class="mono" style="font-size:10px;color:var(--muted)">CREATIVE CODING · HTML5 CANVAS</span>
+            </div>
+            <h3 class="display-font" style="font-size:24px;margin-bottom:8px">INTERACTIVE CANVAS GREETING ENGINE</h3>
+            <p style="font-size:13px;color:var(--muted)">Mobile-first procedural animation showcase featuring organic plant growth and particle fireworks.</p>
+            <ul>
+              <li>Built custom 60fps HTML5 Canvas loops for procedural botanical branching</li>
+              <li>Choreographed multi-stage sunset transitions, drifting clouds, and fireworks</li>
+              <li>Optimized touch responsiveness and frame pacing across mobile viewports</li>
+            </ul>
+          </div>
+          <div class="mono" style="font-size:10px;color:var(--accent);padding-top:12px;border-top:1px solid var(--border)">
+            HTML5 CANVAS · JAVASCRIPT · CSS3 · MOTION
+          </div>
+        </div>
+
+        <div class="card pre-enlarge" data-agent-frame data-label="Card_03">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Card_03</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span class="display-font accent" style="font-size:32px">03</span>
+              <span class="mono" style="font-size:10px;color:var(--muted)">AI INTERFACE · UI ARCHITECTURE</span>
+            </div>
+            <h3 class="display-font" style="font-size:24px;margin-bottom:8px">ROYAL-PURPLE 3D AI WORKSPACE</h3>
+            <p style="font-size:13px;color:var(--muted)">Custom private AI assistant frontend combining tactile 3D aesthetics with Gemini API workflows.</p>
+            <ul>
+              <li>Designed depth-layered glassmorphic and 3D royal-purple spatial UI components</li>
+              <li>Integrated Google GenAI SDK pipelines for structured, context-aware responses</li>
+              <li>Engineered low-latency streaming states and distraction-free prompt controls</li>
+            </ul>
+          </div>
+          <div class="mono" style="font-size:10px;color:var(--accent);padding-top:12px;border-top:1px solid var(--border)">
+            PYTHON · GOOGLE-GENAI · UI/UX · 3D DESIGN
+          </div>
+        </div>
+
+        <div class="card pre-enlarge" data-agent-frame data-label="Card_04">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Card_04</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span class="display-font accent" style="font-size:32px">04</span>
+              <span class="mono" style="font-size:10px;color:var(--muted)">INFRASTRUCTURE · MULTIPLAYER</span>
+            </div>
+            <h3 class="display-font" style="font-size:24px;margin-bottom:8px">SHIBUYA MULTIPLAYER NETWORK</h3>
+            <p style="font-size:13px;color:var(--muted)">Cross-platform Java & Bedrock multiplayer server architecture engineered for low-latency play.</p>
+            <ul>
+              <li>Configured Fabric server runtime on Azul Java 21 with GeyserMC cross-play</li>
+              <li>Integrated ViaVersion, Simple Voice Chat, and custom visual resource pipelines</li>
+              <li>Managed zero-downtime plugin orchestration and player permission systems</li>
+            </ul>
+          </div>
+          <div class="mono" style="font-size:10px;color:var(--accent);padding-top:12px;border-top:1px solid var(--border)">
+            JAVA 21 · FABRIC · GEYSERMC · LINUX/CLOUD
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FROM WIREFRAME TO LIVE -->
+  <section id="process">
+    <div class="container">
+      <div class="split-2" style="align-items:center">
+        <div data-agent-frame data-label="Process_Copy" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Process_Copy</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="mono accent" style="font-size:11px;font-weight:800">02 / THE PROCESS</div>
+          <h2 class="display-font" style="font-size:clamp(2.8rem,5vw,4.4rem);margin:8px 0">
+            FROM WIREFRAME.<br><span class="accent">TO LIVE.</span>
+          </h2>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:18px">
+            Toggle between structural wireframe blueprints and high-fidelity rendered UI nodes.
+          </p>
+          <div style="display:flex;gap:10px">
+            <button id="btn-wf" class="pill-btn" style="background:#27272a;color:#fff;padding:10px 16px">BLUEPRINT WIREFRAME</button>
+            <button id="btn-live" class="pill-btn" style="background:var(--accent);color:#fff;padding:10px 16px">LIVE HIGH-FIDELITY</button>
+          </div>
+        </div>
+
+        <div id="browser-preview" data-agent-frame data-label="Live_Canvas" class="browser-box pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Live_Canvas</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="browser-bar">
+            <div style="display:flex;gap:6px">
+              <span style="width:10px;height:10px;border-radius:50%;background:#ef4444"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:#eab308"></span>
+              <span style="width:10px;height:10px;border-radius:50%;background:#22c55e"></span>
+            </div>
+            <span class="mono" style="font-size:10px;color:var(--muted)">https://yathartha.dev</span>
+            <span class="mono accent" style="font-size:10px;font-weight:800">60FPS</span>
+          </div>
+          <div style="padding:28px;min-height:220px;display:flex;align-items:center">
+            <div class="live-only" style="width:100%">
+              <div class="mono accent" style="font-size:10px;font-weight:800">PRODUCTION BUILD</div>
+              <div class="display-font" style="font-size:32px;margin:6px 0">DESIGN PRECISION. <span class="accent">ZERO BLOAT.</span></div>
+              <p style="font-size:13px;color:var(--muted)">GPU-composited transitions, zero external CDN bottlenecks, instant mobile & desktop parity.</p>
+            </div>
+            <div class="wf-only" style="width:100%;border:1px dashed rgba(56,189,248,0.5);padding:18px;border-radius:10px">
+              <div style="width:90px;height:10px;background:rgba(255,77,28,0.4);margin-bottom:10px"></div>
+              <div style="width:75%;height:24px;background:rgba(255,255,255,0.16);margin-bottom:8px"></div>
+              <div style="width:55%;height:24px;background:rgba(56,189,248,0.22);margin-bottom:12px"></div>
+              <div style="width:100%;height:12px;background:rgba(255,255,255,0.08)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INFINITE MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="container" style="margin-bottom:8px">
+      <span class="mono accent" style="font-size:10px;font-weight:800">STACK I SHIP WITH</span>
+    </div>
+    <div class="marquee-inner display-font">
+      <span>PYTHON <span class="accent">+</span> PANDAS <span class="accent">+</span> MATPLOTLIB <span class="accent">+</span> GOOGLE GENAI <span class="accent">+</span> REACT <span class="accent">+</span> TAILWIND CSS <span class="accent">+</span> HTML5 CANVAS <span class="accent">+</span> JAVASCRIPT <span class="accent">+</span> JAVA 21 <span class="accent">+</span> GIT <span class="accent">+</span> BLENDER <span class="accent">+</span> AFTER EFFECTS <span class="accent">+</span></span>
+      <span>PYTHON <span class="accent">+</span> PANDAS <span class="accent">+</span> MATPLOTLIB <span class="accent">+</span> GOOGLE GENAI <span class="accent">+</span> REACT <span class="accent">+</span> TAILWIND CSS <span class="accent">+</span> HTML5 CANVAS <span class="accent">+</span> JAVASCRIPT <span class="accent">+</span> JAVA 21 <span class="accent">+</span> GIT <span class="accent">+</span> BLENDER <span class="accent">+</span> AFTER EFFECTS <span class="accent">+</span></span>
+    </div>
+  </div>
+
+  <!-- 5. TRACK RECORD & ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="split-2">
+        <div data-agent-frame data-label="Track_Record" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Track_Record</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="mono accent" style="font-size:11px;font-weight:800">TRACK RECORD</div>
+          <h2 class="display-font" style="font-size:clamp(2.8rem,5.2vw,4.6rem);margin:8px 0">
+            BUILT FAST.<br><span class="accent">SHIPPED REAL.<br>15+.</span>
+          </h2>
+          <p style="color:var(--muted);font-size:14px">
+            Combining software engineering, visual storytelling, and youth leadership across national forums.
+          </p>
+        </div>
+
+        <div data-agent-frame data-label="Experience_Ledger" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Experience_Ledger</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="ledger-row">
+            <div><strong>Campus Ambassador (Altior CA)</strong><div style="font-size:12px;color:var(--muted)">Inter-School MUN & Youth Parliament Circuit</div></div>
+            <span class="mono accent" style="font-size:11px;font-weight:800">2026</span>
+          </div>
+          <div class="ledger-row">
+            <div><strong>Lok Sabha Delegate & Policy Speaker</strong><div style="font-size:12px;color:var(--muted)">Altior Summit 2.0 & Inquilab Summit</div></div>
+            <span class="mono accent" style="font-size:11px;font-weight:800">2026</span>
+          </div>
+          <div class="ledger-row">
+            <div><strong>Visual & Motion Designer</strong><div style="font-size:12px;color:var(--muted)">AIMUNO Conference Identity, Posters & Video</div></div>
+            <span class="mono accent" style="font-size:11px;font-weight:800">2026</span>
+          </div>
+          <div class="ledger-row">
+            <div><strong>SciHi Science & Innovation Fellow</strong><div style="font-size:12px;color:var(--muted)">Dayalbagh Educational Institute Program</div></div>
+            <span class="mono accent" style="font-size:11px;font-weight:800">2026</span>
+          </div>
+          <div class="ledger-row" style="border-bottom:none">
+            <div><strong>Senior Secondary PCM + CS Scholar</strong><div style="font-size:12px;color:var(--muted)">Gayatri Public School, Agra · Japanese Track</div></div>
+            <span class="mono accent" style="font-size:11px;font-weight:800">CLASS 12</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-3" style="margin-top:52px">
+        <div class="card pre-enlarge" data-agent-frame data-label="Skills_Bento">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Skills_Bento</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="mono accent" style="font-size:11px;font-weight:800;margin-bottom:10px">EDUCATION & SKILLS</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px">Gayatri Public School · PCM + CS</div>
+          <div style="font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:7px">
+            <div><strong style="color:#fff">LANGUAGES:</strong> Python, JS, SQL, Japanese</div>
+            <div><strong style="color:#fff">DATA & AI:</strong> Pandas, Matplotlib, GenAI SDK</div>
+            <div><strong style="color:#fff">WEB & MOTION:</strong> React, Tailwind, Canvas</div>
+            <div><strong style="color:#fff">DESIGN & 3D:</strong> After Effects, Premiere, Blender</div>
+          </div>
+        </div>
+
+        <div class="card pre-enlarge" data-agent-frame data-label="Workflow_Bento">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Workflow_Bento</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="mono accent" style="font-size:11px;font-weight:800;margin-bottom:10px">HOW I WORK</div>
+          <ul>
+            <li><strong>Craft the visual layer first</strong> — Tactile, responsive interfaces.</li>
+            <li><strong>Keep the environment lean</strong> — Zero bloat, clean dependencies.</li>
+            <li><strong>Ship, inspect, iterate</strong> — Put real builds in front of users early.</li>
+            <li><strong>Bridge code and design</strong> — Motion curves & logic as one system.</li>
+          </ul>
+        </div>
+
+        <div class="orange-card pre-enlarge" data-agent-frame data-label="Philosophy_Card">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Philosophy_Card</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="display-font" style="font-size:27px;line-height:1.05">
+            "DESIGN WITH PRECISION, ENGINEER WITHOUT BLOAT, AND SHIP WORK THAT SPEAKS FOR ITSELF."
+          </div>
+          <div class="mono" style="font-size:11px;font-weight:800;margin-top:22px;text-align:right">
+            — YATHARTHA SINGH
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT & FOOTER -->
+  <section id="contact" style="padding-bottom:120px">
+    <div class="container">
+      <div class="contact-grid">
+        <div data-agent-frame data-label="Contact_Header" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Contact_Header</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <div class="mono accent" style="font-size:11px;font-weight:800">CONTACT</div>
+          <h2 class="display-font" style="font-size:clamp(2.8rem,5vw,4.4rem);margin:8px 0">
+            LET'S WORK<br><span class="accent">TOGETHER.</span>
+          </h2>
+          <p style="color:var(--muted);font-size:14px">
+            Open to software collaborations, design commissions, MUN tech, and engineering discussions.
+          </p>
+        </div>
+
+        <form id="contact-form" data-agent-frame data-label="Contact_Form" class="pre-enlarge">
+          <div class="frame-outline"><span class="laser-h"></span><span class="laser-v"></span><span class="dim-tag">Contact_Form</span><span class="handle h-tl"></span><span class="handle h-tr"></span><span class="handle h-bl"></span><span class="handle h-br"></span></div>
+          <input class="field" type="email" placeholder="EMAIL" required />
+          <input class="field" type="text" placeholder="NAME" required />
+          <textarea class="field" rows="3" placeholder="MESSAGE" required></textarea>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">SEND MESSAGE →</button>
+          <div id="form-status" class="mono" style="font-size:11px;color:var(--green);margin-top:10px;display:none">
+            ✓ MESSAGE DISPATCHED TO YATHARTHA
+          </div>
+        </form>
+
+        <div style="text-align:right">
+          <div class="display-font" style="font-size:clamp(2.5rem,4.5vw,3.9rem)">
+            SHIP IT<br><span class="accent">FOR REAL.</span>
+          </div>
+          <div class="mono" style="font-size:11px;color:var(--muted);margin-top:14px;display:flex;flex-direction:column;gap:6px">
+            <span>GITHUB · @HYPERSONICOP07 ↗</span>
+            <span>AGRA, INDIA · IST (UTC+5:30)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 1. Deliberate Opening Shutter Preloader
+    let preloaderCleared = false;
+    function hidePreloader() {
+      if (preloaderCleared) return;
+      preloaderCleared = true;
+      const p = document.getElementById('preloader');
+      if (p) {
+        p.classList.add('done');
+        setTimeout(() => p.remove(), 1200);
+      }
+      runHeroReplayWave();
+    }
+    setTimeout(hidePreloader, 1500);
+    window.addEventListener('load', () => setTimeout(hidePreloader, 1100));
+
+    // 2. 12-Layer 3D Extruded PORTFOLIO Stack + Smooth Lerp Parallax
+    const stackEl = document.getElementById('portfolio-3d');
+    const layers = 11;
+    for (let i = layers; i >= 0; i--) {
+      const span = document.createElement('span');
+      span.className = 'portfolio-3d-layer';
+      span.textContent = 'PORTFOLIO';
+      const z = -i * 7;
+      if (i === 0) {
+        span.style.color = '#FF4D1C';
+        span.style.opacity = '0.96';
+        span.style.textShadow = '0 0 42px rgba(255,77,28,0.35)';
+        span.style.transform = 'translate3d(0,0,0px)';
+      } else {
+        const r = Math.max(40, 185 - i * 13);
+        const g = Math.max(10, 46 - i * 3);
+        span.style.color = `rgb(${r}, ${g}, 10)`;
+        span.style.opacity = '0.72';
+        span.style.transform = `translate3d(${i * 1.8}px, ${i * 1.8}px, ${z}px)`;
+      }
+      stackEl.appendChild(span);
+    }
+
+    let targetRX = 0, targetRY = 0, curRX = 0, curRY = 0;
+    window.addEventListener('mousemove', (e) => {
+      targetRX = ((e.clientY / window.innerHeight) - 0.5) * -16;
+      targetRY = ((e.clientX / window.innerWidth) - 0.5) * 20;
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) {
+        targetRX = ((e.touches[0].clientY / window.innerHeight) - 0.5) * -16;
+        targetRY = ((e.touches[0].clientX / window.innerWidth) - 0.5) * 20;
+      }
+    }, { passive: true });
+
+    function animate3D(now) {
+      const idleY = Math.sin(now * 0.0012) * 4;
+      const idleX = Math.cos(now * 0.0009) * 2.5;
+      curRX += ((targetRX + idleX) - curRX) * 0.07;
+      curRY += ((targetRY + idleY) - curRY) * 0.07;
+      stackEl.style.transform = `rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg)`;
+      requestAnimationFrame(animate3D);
+    }
+    requestAnimationFrame(animate3D);
+
+    // 3. Portrait Image Loader (9d45e617-775e-41f0-bd0e-67431e9a4e62.jpg + fallbacks + persistent tap swap)
+    const heroImg = document.getElementById('hero-img');
+    const fallbackChain = [
+      './9d45e617-775e-41f0-bd0e-67431e9a4e62.jpg',
+      './hero.webp',
+      './hero.jpg'
+    ];
+    let fallbackIdx = 0;
+
+    const fallbackSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 440">' +
+      '<rect width="350" height="440" fill="none"/>' +
+      '<circle cx="175" cy="148" r="58" fill="#e4e4e7"/>' +
+      '<path d="M74 440 C80 298, 270 298, 276 440 Z" fill="#a1a1aa"/>' +
+      '<text x="175" y="396" fill="#FF4D1C" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">TAP TO SELECT PORTRAIT</text>' +
+      '</svg>'
+    );
+
+    try {
+      const savedPhoto = localStorage.getItem('ys_hero_portrait');
+      if (savedPhoto) heroImg.src = savedPhoto;
+    } catch (_) {}
+
+    heroImg.onerror = () => {
+      fallbackIdx++;
+      if (fallbackIdx < fallbackChain.length) {
+        heroImg.src = fallbackChain[fallbackIdx];
+      } else {
+        heroImg.src = fallbackSvg;
+      }
+    };
+
+    const dropzone = document.getElementById('portrait-dropzone');
+    const photoInput = document.getElementById('photo-input');
+    dropzone.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          heroImg.src = ev.target.result;
+          try { localStorage.setItem('ys_hero_portrait', ev.target.result); } catch (_) {}
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // 4. Autonomous Multiplayer Agents + Agent-Driven Reply Mode Transitions
+    const agentLayer = document.getElementById('agent-layer');
+    const agentSpecs = [
+      { name: '@design', color: '#38BDF8', idle: 'sizing grid', reply: 'pulling corner' },
+      { name: '@dev', color: '#22C55E', idle: '60fps sync', reply: 'expanding node' },
+      { name: '@motion', color: '#F472B6', idle: 'easing curve', reply: 'replaying frame' },
+      { name: '@ai', color: '#FACC15', idle: 'indexing dom', reply: 'snapping bounds' },
+      { name: '@ux', color: '#A855F7', idle: 'checking flow', reply: 'aligning grid' },
+      { name: '@lead', color: '#FF4D1C', idle: 'live build', reply: 'verifying layout' }
+    ];
+
+    const agents = agentSpecs.map((spec) => {
+      const el = document.createElement('div');
+      el.className = 'agent-cursor';
+      el.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="${spec.color}">
+          <path d="M3 3l7.5 18 2.8-7 7-2.8L3 3z"/>
+        </svg>
+        <div class="agent-pill" style="background:${spec.color}">
+          <span>${spec.name}</span>
+          <span class="agent-status">· ${spec.idle}</span>
+        </div>
+      `;
+      agentLayer.appendChild(el);
+      return { el, statusEl: el.querySelector('.agent-status'), spec, busyUntil: 0 };
+    });
+
+    const frames = Array.from(document.querySelectorAll('[data-agent-frame]'));
+
+    function dispatchAgentsToPullFrame(targetEl) {
+      if (document.body.classList.contains('agents-off')) return;
+      const rect = targetEl.getBoundingClientRect();
+      if (rect.width < 20 || rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+      const label = targetEl.dataset.label || 'Frame';
+      const dimTag = targetEl.querySelector('.dim-tag');
+      const fullW = Math.round(rect.width);
+      const fullH = Math.round(rect.height);
+
+      targetEl.classList.add('reply-pull');
+
+      let step = 0;
+      const dimTimer = setInterval(() => {
+        step++;
+        const ratio = 0.84 + (0.16 * Math.min(1, step / 6));
+        if (dimTag) dimTag.textContent = `${label} · ${Math.round(fullW * ratio)}×${Math.round(fullH * ratio)}`;
+        if (step >= 6) clearInterval(dimTimer);
+      }, 95);
+
+      const corners = [
+        { x: rect.left + 8, y: rect.top + 8 },
+        { x: Math.min(window.innerWidth - 115, rect.right - 24), y: Math.min(window.innerHeight - 40, rect.bottom - 18) },
+        { x: Math.min(window.innerWidth - 115, rect.right - 24), y: rect.top + 10 }
+      ];
+
+      corners.forEach((pt, idx) => {
+        const ag = agents[(idx + Math.floor(Math.random() * 3)) % agents.length];
+        ag.busyUntil = Date.now() + 1300;
+        ag.el.classList.add('reply-sprint');
+        ag.statusEl.textContent = `· ${ag.spec.reply}`;
+        ag.el.style.transform = `translate3d(${Math.round(pt.x)}px, ${Math.round(pt.y)}px, 0)`;
+        setTimeout(() => {
+          ag.el.classList.remove('reply-sprint');
+          ag.statusEl.textContent = `· ${ag.spec.idle}`;
+        }, 1250);
+      });
+
+      setTimeout(() => targetEl.classList.remove('reply-pull'), 1250);
+    }
+
+    function enlargeFrame(el) {
+      if (!el.classList.contains('enlarged')) {
+        el.classList.remove('pre-enlarge');
+        el.classList.add('enlarged');
+        dispatchAgentsToPullFrame(el);
+      }
+    }
+
+    function runHeroReplayWave() {
+      frames.slice(0, 3).forEach((el, i) => {
+        el.classList.remove('enlarged');
+        el.classList.add('pre-enlarge');
+        setTimeout(() => enlargeFrame(el), 160 + i * 240);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            enlargeFrame(entry.target);
+          } else {
+            entry.target.classList.remove('enlarged', 'reply-pull');
+            entry.target.classList.add('pre-enlarge');
+          }
+        });
+      }, { threshold: 0.12 });
+      frames.forEach((f) => io.observe(f));
+    }
+
+    let wasScrolledDown = false;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 260) wasScrolledDown = true;
+      if (wasScrolledDown && window.scrollY <= 35) {
+        wasScrolledDown = false;
+        runHeroReplayWave();
+      }
+    }, { passive: true });
+
+    setInterval(() => {
+      frames.forEach((f) => {
+        const r = f.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0 && f.classList.contains('pre-enlarge')) {
+          enlargeFrame(f);
+        }
+      });
+    }, 950);
+
+    function patrolAgents() {
+      if (document.body.classList.contains('agents-off')) return;
+      const now = Date.now();
+      const visible = frames.filter((f) => {
+        const r = f.getBoundingClientRect();
+        return r.bottom > 40 && r.top < window.innerHeight - 40;
+      });
+      agents.forEach((ag, i) => {
+        if (now < ag.busyUntil) return;
+        const target = visible[i % Math.max(1, visible.length)];
+        let tx, ty;
+        if (target && Math.random() > 0.3) {
+          const r = target.getBoundingClientRect();
+          tx = (i % 2 === 0 ? r.left + 14 : r.right - 95);
+          ty = (i < 3 ? r.top + 14 : r.bottom - 28);
+          target.classList.add('active-inspect');
+          setTimeout(() => target.classList.remove('active-inspect'), 1100);
+        } else {
+          tx = Math.max(16, Math.min(window.innerWidth - 135, Math.random() * window.innerWidth));
+          ty = Math.max(60, Math.min(window.innerHeight - 80, Math.random() * window.innerHeight));
+        }
+        ag.el.style.transform = `translate3d(${Math.round(tx)}px, ${Math.round(ty)}px, 0)`;
+      });
+    }
+    setTimeout(patrolAgents, 800);
+    setInterval(patrolAgents, 2300);
+
+    const toggleBtn = document.getElementById('toggle-agents');
+    toggleBtn.addEventListener('click', () => {
+      const off = document.body.classList.toggle('agents-off');
+      toggleBtn.textContent = off ? 'AGENTS: OFF' : 'AGENTS: ACTIVE';
+      toggleBtn.style.background = off ? '#3f3f46' : 'var(--accent)';
+    });
+
+    const browserPreview = document.getElementById('browser-preview');
+    const btnWf = document.getElementById('btn-wf');
+    const btnLive = document.getElementById('btn-live');
+    btnWf.addEventListener('click', () => {
+      browserPreview.classList.add('wireframe-mode');
+      btnWf.style.background = 'var(--accent)';
+      btnLive.style.background = '#27272a';
+      dispatchAgentsToPullFrame(browserPreview);
+    });
+    btnLive.addEventListener('click', () => {
+      browserPreview.classList.remove('wireframe-mode');
+      btnLive.style.background = 'var(--accent)';
+      btnWf.style.background = '#27272a';
+      dispatchAgentsToPullFrame(browserPreview);
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-status').style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
